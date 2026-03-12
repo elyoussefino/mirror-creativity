@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -12,15 +12,400 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===========================
+   HERO — Coming Soon
+   =========================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* Grain overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle radial glow */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.02) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Top label --- */
+.hero__top-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  z-index: 10;
+}
+
+.hero__top-label span {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  animation: fadeDown 1.2s ease both;
+  animation-delay: 0.2s;
+}
+
+/* --- Brand name --- */
+.hero__brand {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  line-height: 0.88;
+  margin-bottom: 2rem;
+}
+
+.hero__brand-line {
+  display: block;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-size: clamp(3.2rem, 15vw, 5rem);
+  overflow: hidden;
+}
+
+/* Per-letter cinematic reveal */
+.hero__char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(105%);
+  animation: charReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes charReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(105%) rotateX(35deg) scale(0.95);
+    filter: blur(4px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Repeating light sweep across brand */
+.hero__sweep {
+  position: absolute;
+  top: 50%;
+  left: -20%;
+  width: 15%;
+  height: 30%;
+  transform: translateY(-50%) skewX(-15deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0;
+  animation: lightSweep 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  animation-delay: 2s;
+}
+
+@keyframes lightSweep {
+  0% {
+    left: -20%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  50% {
+    left: 120%;
+    opacity: 0;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* --- Divider --- */
+.hero__divider {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  margin: 0 auto 2rem;
+  z-index: 10;
+  animation: fadeUp 1s ease both;
+  animation-delay: 1.8s;
+}
+
+/* --- Coming Soon badge --- */
+.hero__coming-soon {
+  position: relative;
+  z-index: 10;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 2rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 1s ease both;
+  animation-delay: 2s;
+}
+
+/* --- Tagline --- */
+.hero__tagline {
+  position: relative;
+  z-index: 10;
+  max-width: 400px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 3rem;
+  padding: 0 1.5rem;
+  animation: fadeUp 1s ease both;
+  animation-delay: 2.2s;
+}
+
+/* --- CTA button --- */
+.hero__cta {
+  position: relative;
+  z-index: 10;
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: #fff;
+  padding: 0.9rem 2.8rem;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: fadeUp 1s ease both;
+  animation-delay: 2.4s;
+}
+
+.hero__cta:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+}
+
+/* --- Bottom contact --- */
+.hero__contact {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  z-index: 10;
+}
+
+.hero__contact a {
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hero__contact a:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Corner accents --- */
+.hero__corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeIn 1.5s ease both;
+  animation-delay: 2.6s;
+}
+
+.hero__corner::before,
+.hero__corner::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero__corner--tl { top: 2rem; left: 2rem; }
+.hero__corner--tl::before { top: 0; left: 0; width: 100%; height: 1px; }
+.hero__corner--tl::after { top: 0; left: 0; width: 1px; height: 100%; }
+
+.hero__corner--tr { top: 2rem; right: 2rem; }
+.hero__corner--tr::before { top: 0; right: 0; width: 100%; height: 1px; }
+.hero__corner--tr::after { top: 0; right: 0; width: 1px; height: 100%; }
+
+.hero__corner--bl { bottom: 2rem; left: 2rem; }
+.hero__corner--bl::before { bottom: 0; left: 0; width: 100%; height: 1px; }
+.hero__corner--bl::after { bottom: 0; left: 0; width: 1px; height: 100%; }
+
+.hero__corner--br { bottom: 2rem; right: 2rem; }
+.hero__corner--br::before { bottom: 0; right: 0; width: 100%; height: 1px; }
+.hero__corner--br::after { bottom: 0; right: 0; width: 1px; height: 100%; }
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===========================
+   MD+ (768px)
+   =========================== */
+
+@media (min-width: 768px) {
+  .hero__top-label {
+    padding: 2.5rem 3rem;
+  }
+
+  .hero__top-label span {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+  }
+
+  .hero__brand-line {
+    font-size: clamp(5rem, 11vw, 10rem);
+  }
+
+  .hero__divider {
+    height: 64px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero__coming-soon {
+    font-size: 0.7rem;
+    padding: 0.7rem 2.5rem;
+  }
+
+  .hero__tagline {
+    max-width: 460px;
+    font-size: 1.05rem;
+  }
+
+  .hero__cta {
+    font-size: 0.72rem;
+    padding: 1rem 3.2rem;
+  }
+
+  .hero__contact {
+    padding: 2.5rem 3rem;
+  }
+
+  .hero__contact a {
+    font-size: 0.7rem;
+  }
+
+  .hero__corner { width: 40px; height: 40px; }
+  .hero__corner--tl { top: 2.5rem; left: 3rem; }
+  .hero__corner--tr { top: 2.5rem; right: 3rem; }
+  .hero__corner--bl { bottom: 2.5rem; left: 3rem; }
+  .hero__corner--br { bottom: 2.5rem; right: 3rem; }
+}
+
+/* ===========================
+   LG+ (1024px)
+   =========================== */
+
+@media (min-width: 1024px) {
+  .hero__brand-line {
+    font-size: clamp(7rem, 12vw, 13rem);
+    font-weight: 100;
+  }
+
+  .hero__divider {
+    height: 72px;
+  }
+
+  .hero__tagline {
+    max-width: 500px;
+    font-size: 1.1rem;
+  }
+
+  .hero__corner--tl { top: 3rem; left: 4rem; }
+  .hero__corner--tr { top: 3rem; right: 4rem; }
+  .hero__corner--bl { bottom: 3rem; left: 4rem; }
+  .hero__corner--br { bottom: 3rem; right: 4rem; }
 }
